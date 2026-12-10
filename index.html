@@ -39,7 +39,6 @@
   <link rel="icon" type="image/webp" href="images/logo.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
 
   <!-- Google tag (gtag.js) - Google Ads -->
@@ -148,9 +147,10 @@
     })();
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="styles/site.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <link rel="preload" as="image" href="images/sequence/frame_0001.webp" fetchpriority="high">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
   <style>
@@ -176,29 +176,7 @@
       font-family: 'Playfair Display', serif;
     }
 
-    /* Preloader */
-    #preloader {
-      position: fixed; inset: 0; z-index: 9999;
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: center;
-      background: #000000; /* Changed to black for cinematic feel */
-      will-change: transform;
-    }
-    .preloader-logo { width: 120px; margin-bottom: 2rem; filter: invert(1); /* Invert if logo is dark */ }
-    .preloader-label {
-      text-transform: uppercase; letter-spacing: 0.6em; font-size: 0.55rem;
-      color: rgba(255,255,255,0.5); font-weight: 600; margin-bottom: 2rem; margin-left: 0.6em;
-    }
-    .preloader-bar {
-      width: 200px; height: 2px; background: rgba(255,255,255,0.1);
-      position: relative; overflow: hidden; border-radius: 1px;
-    }
-    .preloader-fill {
-      position: absolute; top: 0; left: 0; width: 0%; height: 100%;
-      background: var(--red); border-radius: 1px; transition: width 0.1s linear;
-    }
-
-    #main-content { opacity: 0; visibility: hidden; }
+    #hero-section { background: #000 url('images/sequence/frame_0001.webp') center / cover no-repeat; }
 
     /* Nav */
     nav#desktop-nav { transition: all 0.4s ease; background: transparent; }
@@ -248,10 +226,9 @@
       transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.06);
     }
 
-    .reveal { opacity: 0; transform: translateY(60px); }
+    .motion-ready .reveal { opacity: 0; transform: translateY(60px); }
     /* Animation is a progressive enhancement: if GSAP never runs, the content
        must still be readable rather than sitting at opacity 0 forever. */
-    .reveal.reveal-fallback { opacity: 1 !important; transform: none !important; }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1 !important; transform: none !important; }
     }
@@ -433,34 +410,8 @@
     }
   </style>
 
-  <noscript>
-    <style>
-      #preloader { display: none !important; }
-      .reveal { opacity: 1 !important; transform: none !important; }
-    </style>
-  </noscript>
-
-  <script>    // Safety net: if GSAP/ScrollTrigger fails to load (blocked CDN, offline, slow    // network), reveal the content anyway instead of leaving the page blank.
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        if (!window.gsap || !window.ScrollTrigger) {
-          document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('reveal-fallback'); });
-          var p = document.getElementById('preloader');
-          if (p) { p.style.display = 'none'; }
-        }
-      }, 2500);
-    });
-  </script>
 </head>
 <body class="antialiased">
-
-  <div id="preloader">
-    <img src="images/logo-center.webp" alt="LEONI" class="preloader-logo" onerror="this.style.display='none'">
-    <div class="preloader-label">Loading Experience</div>
-    <div class="preloader-bar">
-      <div class="preloader-fill" id="preloader-fill"></div>
-    </div>
-  </div>
 
   <div id="main-content">
 
@@ -489,7 +440,7 @@
 
       <div class="relative z-20 h-full w-full max-w-7xl mx-auto px-6">
 
-        <div id="text-phase-1" class="hero-overlay-text opacity-0">
+        <div id="text-phase-1" class="hero-overlay-text">
           <h1 class="heading text-5xl lg:text-7xl font-black text-white uppercase tracking-tight mb-4 drop-shadow-lg text-center">Gearless MRL Technology</h1>
           <p class="text-lg lg:text-xl text-gray-200 font-light tracking-wide max-w-2xl mx-auto text-center drop-shadow-md">Whisper-quiet magnetic drives designed for residential tranquility.</p>
         </div>
@@ -685,7 +636,7 @@
         </div>
         <div class="relative float-text reveal" data-speed="-0.1">
           <div class="absolute -inset-4 border border-[var(--red)]/15 rounded-3xl -z-10 translate-x-4 translate-y-4"></div>
-          <img src="images/safety-door-clean.png" alt="LEONI Elevators infra-red safety sensor system" loading="lazy" class="w-full h-auto object-cover rounded-2xl shadow-2xl">
+          <img src="images/safety-door-clean.webp" alt="LEONI Elevators infra-red safety sensor system" loading="lazy" class="w-full h-auto object-cover rounded-2xl shadow-2xl">
         </div>
       </div>
     </section>
@@ -694,7 +645,7 @@
       <div class="max-w-screen-2xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
         <div class="relative flex justify-center float-text reveal" data-speed="-0.1">
           <div class="w-72 h-[475px] border-0 border-[var(--red)]/10 rounded-t-full relative overflow-hidden">
-            <img src="images/technology-mrl-cutaway.png" alt="LEONI gearless MRL home-lift shaft cutaway with compact traction drive" loading="lazy" class="h-full w-full object-cover">
+            <img src="images/technology-mrl-cutaway.webp" alt="LEONI gearless MRL home-lift shaft cutaway with compact traction drive" loading="lazy" class="h-full w-full object-cover">
           </div>
         </div>
         <div class="float-text" data-speed="0.2">
@@ -775,25 +726,25 @@
         </div>
         <div class="grid grid-cols-2 gap-5 float-text reveal" data-speed="-0.1">
           <div class="interior-card h-80">
-            <img src="images/interior-titanium-gold.png" alt="Titanium Gold LEONI elevator cabin with smoked mirrors and cream stone floor" loading="lazy" class="w-full h-full object-cover">
+            <img src="images/interior-titanium-gold.webp" alt="Titanium Gold LEONI elevator cabin with smoked mirrors and cream stone floor" loading="lazy" class="w-full h-full object-cover">
             <div class="overlay">
               <span class="text-white text-xs font-bold uppercase tracking-widest">Titanium Gold</span>
             </div>
           </div>
           <div class="interior-card h-80 mt-10">
-            <img src="images/interior-rose-gold.png" alt="Rose Gold LEONI elevator cabin with fluted panels and marble floor" loading="lazy" class="w-full h-full object-cover">
+            <img src="images/interior-rose-gold.webp" alt="Rose Gold LEONI elevator cabin with fluted panels and marble floor" loading="lazy" class="w-full h-full object-cover">
             <div class="overlay">
               <span class="text-white text-xs font-bold uppercase tracking-widest">Rose Gold</span>
             </div>
           </div>
           <div class="interior-card h-80">
-            <img src="images/interior-classic-walnut.png" alt="Classic Walnut LEONI elevator cabin with bronze trims" loading="lazy" class="w-full h-full object-cover">
+            <img src="images/interior-classic-walnut.webp" alt="Classic Walnut LEONI elevator cabin with bronze trims" loading="lazy" class="w-full h-full object-cover">
             <div class="overlay">
               <span class="text-white text-xs font-bold uppercase tracking-widest">Classic Walnut</span>
             </div>
           </div>
           <div class="interior-card h-80 mt-10">
-            <img src="images/interior-calacatta-glass.png" alt="Calacatta marble and panoramic glass LEONI elevator cabin" loading="lazy" class="w-full h-full object-cover">
+            <img src="images/interior-calacatta-glass.webp" alt="Calacatta marble and panoramic glass LEONI elevator cabin" loading="lazy" class="w-full h-full object-cover">
             <div class="overlay">
               <span class="text-white text-xs font-bold uppercase tracking-widest">Calacatta &amp; Glass</span>
             </div>
@@ -1033,92 +984,71 @@
   </div>
 
   <script>
-    gsap.registerPlugin(ScrollTrigger);
-
-    // 1. Preloader & Image Sequence Setup
+    // The first frame is a static background. Fetch nearby frames as the visitor scrolls.
     const frameCount = 240;
-    const images = [];
-    const seq = { frame: 0 };
-    const imageSrcs = [];
-
-    // Helper to format frame string (frame_0001.webp)
-    const currentFrame = index => (
-      `images/sequence/frame_${(index + 1).toString().padStart(4, '0')}.webp`
-    );
-
-    // Collect all standard page images
-    document.querySelectorAll('img[src]').forEach(img => {
-      if (img.src && !img.src.includes('frame_')) imageSrcs.push(img.src);
-    });
-
-    // Add all 240 video frames to the load queue
-    for (let i = 0; i < frameCount; i++) {
-      const src = currentFrame(i);
-      imageSrcs.push(src);
-      
-      const img = new Image();
-      img.src = src;
-      images.push(img); // Store elements for Canvas to draw later
-    }
-
-    // Preloader Execution
-    (function initPreloader() {
-      const fill = document.getElementById('preloader-fill');
-      const preloader = document.getElementById('preloader');
-      let appReady = false;
-      const totalAssets = Math.max(imageSrcs.length, 1);
-      let loadedCount = 0;
-
-      function updateProgress() {
-        loadedCount++;
-        const pct = Math.min(Math.round((loadedCount / totalAssets) * 100), 100);
-        if (fill) fill.style.width = pct + '%';
-        if (loadedCount >= totalAssets) finishPreloader();
-      }
-
-      function finishPreloader() {
-        if (appReady) return;
-        appReady = true;
-        if (fill) fill.style.width = '100%';
-
-        setTimeout(() => {
-          const tl = gsap.timeline();
-          tl.to(preloader, { y: "-100%", duration: 1.2, ease: "power4.inOut" })
-            .to("#main-content", { visibility: "visible", opacity: 1, duration: 0.8 }, "-=0.8")
-            .set(preloader, { display: "none" })
-            .call(initCanvasScroll); // Initialize ScrollTrigger after load
-        }, 400);
-      }
-
-      // Preload all assets
-      imageSrcs.forEach(src => {
-        const tempImg = new Image();
-        tempImg.onload = updateProgress;
-        tempImg.onerror = updateProgress;
-        tempImg.src = src;
-      });
-
-      // Fallback timeout just in case of slow network
-      setTimeout(() => { if (!appReady) finishPreloader(); }, 8000);
-    })();
-
-
-    // 2. Canvas & ScrollTrigger Logic
     function initCanvasScroll() {
       const canvas = document.getElementById("hero-canvas");
       const context = canvas.getContext("2d");
+      if (!context) return;
+
+      const seq = { frame: 0 };
+      const requested = new Set();
+      const frames = new Map();
+      let pending = 0;
+      let direction = 1;
+      let previousFrame = 0;
+      let paintedFrame = -1;
+
+      function loadNearbyFrames() {
+        const candidates = [seq.frame];
+        for (let offset = 1; offset <= 10; offset++) {
+          candidates.push(seq.frame + offset * direction, seq.frame - offset * direction);
+        }
+
+        for (const index of candidates) {
+          if (pending >= 4) break;
+          if (index < 0 || index >= frameCount || requested.has(index)) continue;
+
+          requested.add(index);
+          pending++;
+          const img = new Image();
+          img.fetchPriority = index === seq.frame ? 'auto' : 'low';
+          function complete() {
+            pending--;
+            render();
+            loadNearbyFrames();
+          }
+          img.onload = () => {
+            frames.set(index, img);
+            complete();
+          };
+          img.onerror = complete;
+          img.src = `images/sequence/frame_${String(index + 1).padStart(4, '0')}.webp`;
+        }
+      }
 
       function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
+        paintedFrame = -1;
         render();
       }
       window.addEventListener("resize", resize);
       resize();
 
       function render() {
-        if (!images[seq.frame]) return;
-        const img = images[seq.frame];
+        let nearestFrame = -1;
+        let smallestDistance = Infinity;
+        for (const index of frames.keys()) {
+          const distance = Math.abs(index - seq.frame);
+          if (distance < smallestDistance) {
+            nearestFrame = index;
+            smallestDistance = distance;
+          }
+        }
+        if (nearestFrame < 0 || nearestFrame === paintedFrame) return;
+        const img = frames.get(nearestFrame);
+        paintedFrame = nearestFrame;
         
         // Emulate object-fit: cover
         const hRatio = canvas.width / img.width;
@@ -1131,9 +1061,6 @@
         context.drawImage(img, 0, 0, img.width, img.height,
                           centerShift_x, centerShift_y, img.width * ratio, img.height * ratio);
       }
-
-      // Initial draw
-      render();
 
       // GSAP ScrollTrigger Sequence
       const tl = gsap.timeline({
@@ -1151,7 +1078,12 @@
         frame: frameCount - 1,
         snap: "frame",
         ease: "none",
-        onUpdate: render,
+        onUpdate: () => {
+          direction = seq.frame < previousFrame ? -1 : 1;
+          previousFrame = seq.frame;
+          render();
+          loadNearbyFrames();
+        },
         duration: 4 // Using '4' to easily divide text phases
       }, 0);
 
@@ -1170,6 +1102,9 @@
 
       // Phase 4 (3 to 4) - Stays visible at end
       tl.fromTo("#text-phase-4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5 }, 2.8);
+
+      // Let the browser paint the hero before opening the animation request queue.
+      requestAnimationFrame(() => requestAnimationFrame(loadNearbyFrames));
     }
 
 
@@ -1180,21 +1115,28 @@
       else { nav.classList.remove('scrolled'); }
     });
 
-    document.querySelectorAll(".float-text").forEach((el) => {
-      const speed = el.getAttribute("data-speed") || 0.2;
-      gsap.fromTo(el,
-        { y: 0 },
-        {
-          y: -100 * speed, ease: "none",
-          scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true }
-        }
-      );
-    });
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.gsap || !window.ScrollTrigger || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      gsap.registerPlugin(ScrollTrigger);
+      initCanvasScroll();
+      document.documentElement.classList.add('motion-ready');
 
-    document.querySelectorAll(".reveal").forEach((el) => {
-      gsap.to(el, {
-        scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none reverse" },
-        opacity: 1, y: 0, duration: 1.2, ease: "power4.out"
+      document.querySelectorAll(".float-text").forEach((el) => {
+        const speed = el.getAttribute("data-speed") || 0.2;
+        gsap.fromTo(el,
+          { y: 0 },
+          {
+            y: -100 * speed, ease: "none",
+            scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true }
+          }
+        );
+      });
+
+      document.querySelectorAll(".reveal").forEach((el) => {
+        gsap.to(el, {
+          scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none reverse" },
+          opacity: 1, y: 0, duration: 1.2, ease: "power4.out"
+        });
       });
     });
 
@@ -1376,15 +1318,13 @@
         }
       });
 
-      window.addEventListener('load', scheduleAutoOpen);
+      scheduleAutoOpen();
 
       // Auto-open when arriving from compare.html with ?package=...
       const params = new URLSearchParams(window.location.search);
       const preselectedPackage = params.get('package');
       if (preselectedPackage) {
-        window.addEventListener('load', function () {
-          setTimeout(function () { openModal(preselectedPackage); }, 900);
-        });
+        setTimeout(function () { openModal(preselectedPackage); }, 900);
       }
     })();
   </script>

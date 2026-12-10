@@ -1,0 +1,1 @@
+The website serves the generated `site.css` directly. After changing utility classes in an HTML page, run `pnpm install --frozen-lockfile` and `pnpm build:css` from the repository root, then commit the updated stylesheet with the HTML changes.

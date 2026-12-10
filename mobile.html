@@ -88,14 +88,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com">
-  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preload" as="image" href="images/logo-white-bg.webp" fetchpriority="high">
 
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1518112166137-85f9979a43dd?q=80&w=2000">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link rel="stylesheet" href="styles/site.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 
   <style>
@@ -105,26 +102,15 @@
     body { font-family: 'Inter', sans-serif; background-color: #FFFFFF; overflow: hidden; touch-action: none; color: #1a1a1a; }
     .heading { font-family: 'Playfair Display', serif; }
 
-    /* Preloader */
-    #mobile-preloader {
-      position: fixed; inset: 0; z-index: 9999;
-      background: #F5F0EB;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    #mobile-preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .preloader-logo { width: 120px; margin-bottom: 2rem; }
-    .preloader-label {
-      text-transform: uppercase; letter-spacing: 0.6em; font-size: 0.55rem;
-      color: rgba(0,0,0,0.3); font-weight: 600; margin-bottom: 2rem; margin-left: 0.6em;
-    }
-    .preloader-bar {
-      width: 180px; height: 2px; background: rgba(0,0,0,0.08);
-      position: relative; overflow: hidden; border-radius: 1px;
-    }
-    .preloader-fill {
-      position: absolute; top: 0; left: 0; width: 0%; height: 100%;
-      background: #9B1B30; border-radius: 1px; transition: width 0.15s ease;
+    #f0 .parallax-bg { background-image: url('images/cabin-background.webp'); }
+    @keyframes open-lift-door { from { transform: translateX(0); } }
+    .opening-lift .elevator-door { animation: open-lift-door 0.85s cubic-bezier(.65, 0, .35, 1) backwards; }
+    .opening-lift .door-left { transform: translateX(-100%); }
+    .opening-lift .door-right { transform: translateX(100%); }
+    .elevator-door { visibility: hidden; }
+    .opening-lift .elevator-door, .lift-ready .elevator-door { visibility: visible; }
+    @media (prefers-reduced-motion: reduce) {
+      .opening-lift .elevator-door { animation-duration: 0.01s; }
     }
 
     .float-anim { animation: float 6s ease-in-out infinite; }
@@ -361,22 +347,14 @@
 </head>
 <body class="text-gray-900">
 
-  <!-- Preloader -->
-  <div id="mobile-preloader">
-    <img src="images/logo-center.webp" alt="LEONI Elevators logo" class="preloader-logo">
-    <p class="preloader-label">Preparing your private lift tour</p>
-    <div class="preloader-bar">
-      <div class="preloader-fill" id="preloader-fill"></div>
-    </div>
-  </div>
 
   <!-- Floating CTA -->
   <div id="mobile-floating-cta" class="fixed right-4 bottom-4 z-[200] flex flex-col gap-3">
     <a href="https://wa.me/917396894340?text=Hi%20LEONI%20Elevators%2C%20I%20am%20coming%20from%20your%20website%20(Mobile%20home%20page)%20and%20would%20like%20a%20quote%20for%20a%20home%20lift." class="w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center text-white text-xl shadow-lg hover:scale-110 transition-transform" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
   </div>
 
-  <audio id="muzak-audio" loop preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=bossa-nova-111023.mp3" type="audio/mpeg"></audio>
-  <audio id="swoosh-audio" loop preload="auto"><source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1206dfd8d6.mp3?filename=wind-blowing-sfx-12809.mp3" type="audio/mpeg"></audio>
+  <audio id="muzak-audio" loop preload="none"><source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=bossa-nova-111023.mp3" type="audio/mpeg"></audio>
+  <audio id="swoosh-audio" loop preload="none"><source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1206dfd8d6.mp3?filename=wind-blowing-sfx-12809.mp3" type="audio/mpeg"></audio>
 
   <div id="shaft-lights" class="fixed inset-0 z-[105] pointer-events-none overflow-hidden opacity-0">
     <div class="shaft-light"></div>
@@ -399,7 +377,7 @@
       <a href="index.html" class="flex items-center">
         <img id="nav-logo" src="images/logo.webp" alt="LEONI Elevators" class="h-8" style="opacity: 0;">
       </a>
-      <a id="nav-brochure" href="Leoni.pdf" class="inline-flex items-center gap-2 rounded-full bg-[#9B1B30] px-4 py-2 text-[10px] font-black uppercase tracking-wider text-white shadow-lg shadow-red-500/20 transition-transform hover:scale-105" style="opacity: 0;" aria-label="Download the LEONI brochure">
+      <a id="nav-brochure" href="Leoni.pdf" class="inline-flex items-center gap-2 rounded-full bg-[#9B1B30] px-4 py-2 text-[10px] font-black uppercase tracking-wider text-white shadow-lg shadow-red-500/20 transition-transform hover:scale-105" aria-label="Download the LEONI brochure">
         <i class="fas fa-download"></i><span>Brochure</span>
       </a>
     </div>
@@ -425,9 +403,9 @@
   <div id="elevator-shaft" class="relative h-screen w-full">
 
     <section id="f0" data-floor="0" class="active" aria-hidden="false">
-      <div class="parallax-bg absolute inset-0 bg-[url('images/interior-titanium-gold.png')] bg-cover bg-center opacity-[0.09] grayscale scale-[1.05]" role="img" aria-label="Luxury home lift interior"></div>
+      <div class="parallax-bg absolute inset-0 bg-cover bg-center opacity-[0.09] grayscale scale-[1.05]" role="img" aria-label="Luxury home lift interior"></div>
       <div class="section-container relative z-10 text-center parallax-front">
-        <img id="floor0-logo" src="images/logo-white-bg.webp" alt="LEONI Elevators" class="mx-auto mb-4 w-52 md:w-80" style="opacity: 0;">
+        <img id="floor0-logo" src="images/logo-white-bg.webp" alt="LEONI Elevators" class="mx-auto mb-4 w-52 md:w-80" fetchpriority="high">
         <p class="text-[9px] font-black tracking-[0.24em] text-[#9B1B30] uppercase">Private home lifts · Andhra Pradesh &amp; Telangana</p>
         <h1 class="heading mt-3 text-4xl font-black leading-[0.98] text-gray-900 md:text-6xl">Your home,<br>elevated.</h1>
         <p class="mx-auto mt-3 max-w-sm text-xs leading-relaxed text-gray-600 md:text-base">A design-led home lift for family comfort, graceful independence and a home that feels truly yours.</p>
@@ -452,7 +430,7 @@
           </div>
         </div>
         <div class="order-1 md:order-2 relative flex justify-center parallax-img">
-            <img src="images/safety-door-clean.png" loading="lazy" class="w-full max-w-sm md:max-w-md rounded-3xl shadow-2xl float-anim border border-black/10" alt="LEONI Elevators infrared door-sensor safety system">
+            <img data-src="images/safety-door-clean.webp" decoding="async" class="w-full max-w-sm md:max-w-md rounded-3xl shadow-2xl float-anim border border-black/10" alt="LEONI Elevators infrared door-sensor safety system">
         </div>
       </div>
     </section>
@@ -461,7 +439,7 @@
       <div class="section-container grid md:grid-cols-2 gap-8 md:gap-12 items-center">
         <div class="relative flex justify-center parallax-img">
           <div class="w-64 md:w-72 h-[400px] md:h-[500px] border-4 border-[#9B1B30]/20 rounded-t-full relative overflow-hidden float-anim">
-             <img src="images/technology-mrl-cutaway.png" loading="lazy" class="technology-motor h-full w-full object-contain object-center bg-black" alt="Gearless MRL home-lift shaft cutaway with compact traction drive">
+             <img data-src="images/technology-mrl-cutaway.webp" decoding="async" class="technology-motor h-full w-full object-contain object-center bg-black" alt="Gearless MRL home-lift shaft cutaway with compact traction drive">
           </div>
         </div>
         <div class="parallax-text">
@@ -515,10 +493,10 @@
           <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-gray-500">Swipe through the finishes in full detail.</p>
         </div>
         <div class="finish-gallery -mr-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-6 pb-3 touch-pan-x float-anim parallax-img" aria-label="Luxury cabin finish gallery">
-          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-titanium-gold.png', 'Titanium Gold')" aria-label="View Titanium Gold cabin full screen"><img src="images/interior-titanium-gold.png" loading="lazy" class="h-64 w-full object-cover" alt="Titanium Gold elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Titanium Gold</figcaption></figure>
-          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-rose-gold.png', 'Rose Gold')" aria-label="View Rose Gold cabin full screen"><img src="images/interior-rose-gold.png" loading="lazy" class="h-64 w-full object-cover" alt="Rose Gold elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Rose Gold</figcaption></figure>
-          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-classic-walnut.png', 'Classic Walnut &amp; Bronze')" aria-label="View Classic Walnut and Bronze cabin full screen"><img src="images/interior-classic-walnut.png" loading="lazy" class="h-64 w-full object-cover" alt="Classic Walnut elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Classic Walnut &amp; Bronze</figcaption></figure>
-          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-calacatta-glass.png', 'Calacatta Glass')" aria-label="View Calacatta Glass cabin full screen"><img src="images/interior-calacatta-glass.png" loading="lazy" class="h-64 w-full object-cover" alt="Calacatta glass elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Calacatta Glass</figcaption></figure>
+          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-titanium-gold.webp', 'Titanium Gold')" aria-label="View Titanium Gold cabin full screen"><img data-src="images/interior-titanium-gold.webp" decoding="async" class="h-64 w-full object-cover" alt="Titanium Gold elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Titanium Gold</figcaption></figure>
+          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-rose-gold.webp', 'Rose Gold')" aria-label="View Rose Gold cabin full screen"><img data-src="images/interior-rose-gold.webp" decoding="async" class="h-64 w-full object-cover" alt="Rose Gold elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Rose Gold</figcaption></figure>
+          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-classic-walnut.webp', 'Classic Walnut &amp; Bronze')" aria-label="View Classic Walnut and Bronze cabin full screen"><img data-src="images/interior-classic-walnut.webp" decoding="async" class="h-64 w-full object-cover" alt="Classic Walnut elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Classic Walnut &amp; Bronze</figcaption></figure>
+          <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-calacatta-glass.webp', 'Calacatta Glass')" aria-label="View Calacatta Glass cabin full screen"><img data-src="images/interior-calacatta-glass.webp" decoding="async" class="h-64 w-full object-cover" alt="Calacatta glass elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Calacatta Glass</figcaption></figure>
         </div>
       </div>
     </section>
@@ -616,10 +594,9 @@
   <script>
     let currentFloor = 0;
     const totalFloors = 5;
-    let isMoving = false;
+    let isMoving = true;
     let audioUnlocked = false;
     let soundEnabled = true;
-    let appReady = false;
 
     // UI Elements
     const floorDisplay = document.getElementById('floor-display');
@@ -819,7 +796,7 @@
         }
       });
 
-      window.addEventListener('load', scheduleAutoOpen);
+      scheduleAutoOpen();
     })();
 
     document.addEventListener('visibilitychange', function () {
@@ -832,85 +809,48 @@
     // Shared AudioContext
     let audioCtx = null;
 
-    // ===== PRELOADER: wait for all assets =====
-    (function initPreloader() {
-      const fill = document.getElementById('preloader-fill');
-      const preloader = document.getElementById('mobile-preloader');
+    // The first ride can start before GSAP or gallery images arrive.
+    const leftDoor = document.getElementById('door-l');
+    const rightDoor = document.getElementById('door-r');
 
-      // Collect all assets to track
-      const imageSrcs = [];
-      document.querySelectorAll('img[src]').forEach(img => {
-        if (img.src) imageSrcs.push(img.src);
+    function finishOpeningLift() {
+      leftDoor.style.transform = 'translateX(-100%)';
+      rightDoor.style.transform = 'translateX(100%)';
+      document.body.classList.replace('opening-lift', 'lift-ready');
+      isMoving = false;
+    }
+
+    rightDoor.addEventListener('animationend', finishOpeningLift, { once: true });
+    document.body.classList.add('opening-lift');
+
+    // Later floors are stacked, so native lazy loading alone still sees them in view.
+    function loadFloorImages(floor) {
+      document.querySelectorAll(`#f${floor} img[data-src]`).forEach(image => {
+        image.src = image.dataset.src;
+        image.removeAttribute('data-src');
       });
-      // Add background images from Tailwind classes
-      document.querySelectorAll('[class*="bg-[url"]').forEach(el => {
-        const match = el.className.match(/bg-\[url\('([^']+)'\)\]/);
-        if (match) imageSrcs.push(match[1]);
-      });
-
-      const totalAssets = Math.max(imageSrcs.length, 1);
-      let loadedCount = 0;
-
-      function updateProgress() {
-        loadedCount++;
-        const pct = Math.min(Math.round((loadedCount / totalAssets) * 100), 100);
-        if (fill) fill.style.width = pct + '%';
-        if (loadedCount >= totalAssets) finishPreloader();
-      }
-
-      function finishPreloader() {
-        if (appReady) return;
-        appReady = true;
-        if (fill) fill.style.width = '100%';
-
-        setTimeout(() => {
-          preloader.classList.add('hidden');
-          // Open doors after preloader fades
-          setTimeout(() => {
-            gsap.to("#door-l", { x: "-100%", duration: 1.8, ease: "power4.inOut" });
-            gsap.to("#door-r", { x: "100%", duration: 1.8, ease: "power4.inOut",
-              onStart: () => { playDing(); },
-              onComplete: () => {
-                // After doors open on floor 0, fade in the center logo
-                gsap.to("#floor0-logo", { opacity: 1, duration: 1, ease: "power2.out" });
-                gsap.to("#nav-brochure", { opacity: 1, duration: 0.5, ease: "power2.out", delay: 0.35 });
-              }
-            });
-          }, 300);
-        }, 600);
-      }
-
-      // Preload images
-      imageSrcs.forEach(src => {
-        const img = new Image();
-        img.onload = updateProgress;
-        img.onerror = updateProgress;
-        img.src = src;
-      });
-
-      // The lift doors should never hold visitors on the loading screen for long.
-      setTimeout(() => { if (!appReady) finishPreloader(); }, 2800);
-    })();
+    }
 
     // Unlock audio — only click/touch/keydown count as user activation for autoplay
     function unlockAudio() {
+      if (audioUnlocked || !soundEnabled) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
       if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        audioCtx = new AudioContext();
       }
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
-      if (!audioUnlocked) {
-        audioUnlocked = true;
-        muzakAudio.load();
-        swooshAudio.load();
-        // Play a silent buffer to fully unlock audio on iOS
-        const buf = audioCtx.createBuffer(1, 1, 22050);
-        const src = audioCtx.createBufferSource();
-        src.buffer = buf;
-        src.connect(audioCtx.destination);
-        src.start(0);
-      }
+      audioUnlocked = true;
+      muzakAudio.load();
+      swooshAudio.load();
+      // Play a silent buffer to fully unlock audio on iOS.
+      const buf = audioCtx.createBuffer(1, 1, 22050);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
     }
     // Only use events that grant user activation (NOT wheel/scroll)
     ['touchstart', 'touchend', 'click', 'keydown'].forEach(evt => {
@@ -919,7 +859,7 @@
 
     // MOUSE PARALLAX EFFECT
     document.addEventListener("mousemove", (e) => {
-      if (isMoving) return;
+      if (isMoving || !window.gsap) return;
       const xPos = (e.clientX / window.innerWidth - 0.5) * 20;
       const yPos = (e.clientY / window.innerHeight - 0.5) * 20;
       gsap.to(".parallax-bg", { x: -xPos * 1.5, y: -yPos * 1.5, duration: 1, ease: "power2.out" });
@@ -964,9 +904,29 @@
       } catch(e) {}
     }
 
+    function showCurrentFloor() {
+      document.querySelectorAll('#elevator-shaft section[data-floor]').forEach(section => {
+        const isCurrent = Number(section.dataset.floor) === currentFloor;
+        section.classList.toggle('active', isCurrent);
+        section.setAttribute('aria-hidden', String(!isCurrent));
+      });
+      floorDisplay.textContent = String(currentFloor);
+    }
+
     function goToFloor(targetFloor) {
       if (targetFloor < 0 || targetFloor > totalFloors) return;
+      if (document.body.classList.contains('opening-lift')) return;
       if (targetFloor === currentFloor && !isMoving) return;
+
+      loadFloorImages(targetFloor);
+      if (!window.gsap) {
+        currentFloor = targetFloor;
+        updatePanelState(currentFloor);
+        showCurrentFloor();
+        scrollHint.style.opacity = '0';
+        document.getElementById('nav-logo').style.opacity = currentFloor === 0 ? '0' : '1';
+        return;
+      }
 
       if (isMoving) {
           currentFloor = targetFloor;
@@ -1019,14 +979,7 @@
             swooshAudio.pause(); swooshAudio.currentTime = 0;
             playDing();
 
-            document.querySelectorAll('section').forEach(s => {
-                s.classList.remove('active');
-                s.setAttribute('aria-hidden', 'true');
-            });
-            const targetSection = document.getElementById(`f${currentFloor}`);
-            targetSection.classList.add('active');
-            targetSection.setAttribute('aria-hidden', 'false');
-            floorDisplay.textContent = currentFloor.toString();
+            showCurrentFloor();
         })
 
         // 5. Hide UI & Open Doors
@@ -1040,7 +993,6 @@
           // Show/hide nav logo based on floor
           if (currentFloor === 0) {
             gsap.to("#nav-logo", { opacity: 0, duration: 0.3 });
-            gsap.to("#floor0-logo", { opacity: 1, duration: 1, ease: "power2.out" });
           } else {
             gsap.to("#nav-logo", { opacity: 1, duration: 0.5, ease: "power2.out" });
           }
