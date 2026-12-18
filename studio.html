@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design your home lift | LEONI Cabin Studio</title>
+<meta name="description" content="Explore four LEONI home lift interiors in 3D, compare package prices and request a free site survey in Hyderabad and Telangana.">
+<link rel="canonical" href="https://leonielevators.in/studio.html">
+<link rel="stylesheet" href="studio/studio.css">
+<link rel="icon" href="images/logo.webp">
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18411596450"></script>
+<script>
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments)}
+  gtag('js',new Date());
+  gtag('config','AW-18411596450');
+</script>
+<script type="module" src="studio/studio.js"></script>
+</head>
+<body>
+<header>
+  <a href="./"><img src="images/logo.webp" alt="LEONI Elevators home"></a>
+  <nav><a href="compare.html">Compare packages</a><button id="ask"><span aria-hidden="true">◯</span> Ask LEONI</button></nav>
+</header>
+<main>
+  <section id="stage" aria-label="Cabin preview">
+    <div id="scene">
+      <img id="fallback" src="images/interior-titanium-gold.webp" alt="Titanium Gold cabin">
+      <canvas hidden aria-label="Interactive cabin" tabindex="0"></canvas>
+      <div id="doors" class="closed"><i></i><i></i></div>
+    </div>
+    <div class="tools">
+      <button id="doorsButton">Close doors</button>
+      <button id="expand" aria-label="Expand preview" title="Expand preview">⛶</button>
+    </div>
+    <div class="caption"><button id="prev" aria-label="Previous finish">‹</button>
+      <div><strong id="title">Titanium Gold</strong><small id="hint">Cabin preview</small></div>
+      <button id="next" aria-label="Next finish">›</button>
+    </div>
+  </section>
+  <section class="panel">
+    <p class="kicker">LEONI &nbsp;/&nbsp; Cabin studio</p>
+    <h1>Design your home lift</h1>
+    <div class="tabs"><button aria-pressed="true" id="designTab">01 &nbsp; Interiors</button><button aria-pressed="false" id="packageTab">02 &nbsp; Home &amp; package</button></div>
+    <section id="design">
+      <h2>Cabin finish</h2><div class="choices" id="finishes"></div>
+      <h2>Door finish</h2><div class="choices" id="door"></div>
+      <h2>Lighting</h2><div class="choices" id="light"></div>
+      <h2>Flooring</h2><div class="choices" id="flooring"></div>
+    </section>
+    <section id="packages" hidden>
+      <h2>Floors above ground</h2><div class="choices" id="floors"></div>
+      <h2>Choose a package</h2><div id="levels"></div>
+      <button class="text" id="recommend">Help me choose a package →</button>
+    </section>
+    <footer>
+      <div class="total"><div><small id="tier"></small><strong id="amount"></strong> + GST</div><button class="primary" id="continue">Choose package →</button></div>
+      <p id="fine">Illustrative preview. Floors, finishes and site work may change the final quote.</p>
+      <div class="actions"><button class="text" id="pdf">Save estimate PDF ↓</button><a id="whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></div>
+    </footer>
+  </section>
+</main>
+<dialog id="guide">
+  <button class="close" aria-label="Close">×</button>
+  <p class="kicker" id="mode">LEONI guide</p>
+  <h2>Ask LEONI</h2>
+  <select id="lang" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>
+  <p id="intro"></p><div id="topics"></div>
+  <p id="answer" role="status"></p>
+  <form id="question"><input required maxlength="250" id="query" aria-label="Question"><button class="primary">→</button></form>
+  <button class="text" id="meet">Request a free site survey →</button>
+</dialog>
+<dialog id="survey">
+  <button class="close" aria-label="Close">×</button>
+  <p class="kicker">LEONI Elevators</p>
+  <h2>Free site survey</h2><p id="summary"></p>
+  <form id="request">
+    <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*"></label>
+    <label>Mobile number<input type="tel" name="phone" autocomplete="tel-national" required inputmode="numeric" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number"></label>
+    <label>City or locality<input name="city" autocomplete="address-level2" required pattern=".*\S.*" maxlength="100"></label>
+    <label>Preferred time or requirements (optional)<textarea name="notes" maxlength="500"></textarea></label>
+    <label class="consent"><input type="checkbox" required> I agree that LEONI may contact me about my request. <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy policy</a></label>
+    <button class="primary">Request survey</button>
+    <p role="status" id="status"></p>
+  </form>
+  <a id="direct" target="_blank" rel="noreferrer">Continue on WhatsApp ↗</a>
+</dialog>
+</body>
+</html>

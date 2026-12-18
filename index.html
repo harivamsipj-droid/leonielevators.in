@@ -99,9 +99,6 @@
         link.addEventListener('click', trackPhoneClick, { passive: true });
       });
 
-      document.querySelectorAll('form').forEach(function (form) {
-        form.addEventListener('submit', trackLeadFormSubmit, { passive: true });
-      });
     });
   </script>
 
@@ -138,7 +135,7 @@
         // w === 0 happens in prerender/restored background tabs; treating it as "narrow"
         // used to strand desktop visitors on the mobile page.
         if ((isMobileUA || (w > 0 && w <= 768)) && window.location.pathname.indexOf('mobile.html') === -1) {
-          window.location.replace('mobile.html');
+          window.location.replace('mobile.html' + location.search + location.hash);
         }
       }
       check();
@@ -410,6 +407,12 @@
     }
   </style>
 
+  <script src="studio/contact.js" defer></script>
+  <style>@media (min-width:769px) and (max-width:1120px) {
+    #desktop-nav {padding-inline: 3vw}
+    #desktop-nav > div {gap: 1.4vw; letter-spacing: .06em; font-size: 11px}
+    #desktop-nav .btn-royal {padding-inline: 14px}
+  }</style>
 </head>
 <body class="antialiased">
 
@@ -427,6 +430,7 @@
         <a href="#why-leoni" class="nav-link hover:text-[var(--red)] transition-colors">Why LEONI</a>
         <a href="#technology" class="nav-link hover:text-[var(--red)] transition-colors">Technology</a>
         <a href="#interiors" class="nav-link hover:text-[var(--red)] transition-colors">Interiors</a>
+        <a href="studio.html" class="nav-link hover:text-[var(--red)] transition-colors">3D Studio</a>
         <a href="Leoni.pdf" class="btn-royal px-6 py-4 rounded-full text-white pointer-auto">
           Download Brochure
         </a>
@@ -1285,22 +1289,13 @@
         submitStatus.textContent = '';
 
         try {
-          const response = await fetch('https://formsubmit.co/ajax/help@leonielevators.in', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(emailPayload)
-          });
-          const result = await response.json();
-          if (!response.ok || result.success === false) throw new Error('Email delivery failed');
+          await window.sendLeoniRequest(emailPayload);
 
           quoteSubmitted = true;
           window.clearTimeout(autoOpenTimer);
           try { localStorage.setItem(submittedStorageKey, 'true'); } catch (err) {}
 
-          submitStatus.textContent = 'Thank you. Your request has been emailed to LEONI; please send the prepared WhatsApp message to complete your enquiry.';
+          submitStatus.textContent = 'Thank you. Your request was received. You can also send the prepared WhatsApp message to our team.'
           submitStatus.className = 'quote-submit-status is-visible is-success';
           if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
           else window.location.href = whatsappUrl;

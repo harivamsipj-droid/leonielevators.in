@@ -40,7 +40,7 @@
         var w = window.innerWidth || document.documentElement.clientWidth || 0;
         // Re-checked on resize so a desktop visitor who arrives here (or widens the
         // window) is handed back to the full site instead of being stranded.
-        if (!isMobileUA && w > 768) { window.location.replace('index.html'); }
+        if (!isMobileUA && w > 768) { window.location.replace('index.html' + location.search + location.hash); }
       }
       check();
       var t;
@@ -344,6 +344,7 @@
       *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
     }
   </style>
+  <script src="studio/contact.js" defer></script>
 </head>
 <body class="text-gray-900">
 
@@ -387,7 +388,7 @@
     <div class="text-[9px] md:text-[10px] text-[#9B1B30] uppercase font-black tracking-widest text-center mb-1">Select</div>
     <button class="floor-btn" onclick="goToFloor(5)" aria-label="Go to Service Area">5</button>
     <button class="floor-btn" onclick="goToFloor(4)" aria-label="Go to Cabins">4</button>
-    <button class="floor-btn" onclick="goToFloor(3)" aria-label="Go to Sustainability">3</button>
+    <button class="floor-btn" onclick="goToFloor(3)" aria-label="Go to Packages">3</button>
     <button class="floor-btn" onclick="goToFloor(2)" aria-label="Go to Mechanism">2</button>
     <button class="floor-btn" onclick="goToFloor(1)" aria-label="Go to Safety">1</button>
     <button class="floor-btn active" onclick="goToFloor(0)" aria-label="Go to Ground Floor">0</button>
@@ -415,7 +416,7 @@
           <div class="rounded-xl border border-white/80 bg-white/80 p-2.5 shadow-sm backdrop-blur"><i class="fas fa-ruler-combined mb-1 block text-sm text-[#9B1B30]"></i><span class="block text-[9px] font-black leading-tight text-gray-800">Free Site<br>Survey</span></div>
         </div>
         <button type="button" class="js-open-mobile-quote mt-5 inline-flex items-center gap-2 rounded-full bg-[#9B1B30] px-5 py-3 text-[10px] font-black uppercase tracking-wider text-white shadow-lg shadow-red-950/20 transition-transform hover:scale-105"><i class="fas fa-clipboard-list text-sm"></i> Plan My Home Lift</button>
-        <p class="mt-2 text-[9px] font-semibold text-gray-500">Tell us about your home for a free consultation</p>
+        <p class="mt-2 text-[9px] font-semibold text-gray-500"><a style="display:inline-block;padding:7px;font-size:12px;color:#9B1B30" href="studio.html">Design your cabin in 3D →</a></p>
       </div>
     </section>
 
@@ -490,7 +491,7 @@
         <div class="mb-4 text-center parallax-text">
           <h2 class="mb-2 text-sm font-bold tracking-widest text-[#9B1B30]">LUXURY INTERIORS</h2>
           <h3 class="heading text-3xl font-black text-gray-900">Choose your cabin finish</h3>
-          <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-gray-500">Swipe through the finishes in full detail.</p>
+          <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-gray-500">Swipe to explore · <a style="color:#9B1B30;font-weight:bold" href="studio.html">Design in 3D →</a></p>
         </div>
         <div class="finish-gallery -mr-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pr-6 pb-3 touch-pan-x float-anim parallax-img" aria-label="Luxury cabin finish gallery">
           <figure class="w-[78vw] max-w-sm flex-none snap-center overflow-hidden rounded-3xl border border-black/10 bg-white shadow-lg"><button type="button" class="relative block w-full" onclick="openFinishViewer('images/interior-titanium-gold.webp', 'Titanium Gold')" aria-label="View Titanium Gold cabin full screen"><img data-src="images/interior-titanium-gold.webp" decoding="async" class="h-64 w-full object-cover" alt="Titanium Gold elevator cabin"><span class="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-sm text-white backdrop-blur"><i class="fas fa-expand"></i></span></button><figcaption class="px-4 py-3 text-sm font-black text-gray-900">Titanium Gold</figcaption></figure>
@@ -763,22 +764,13 @@
         submitStatus.textContent = '';
 
         try {
-          const response = await fetch('https://formsubmit.co/ajax/help@leonielevators.in', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'Accept': 'application/json'
-            },
-            body: JSON.stringify(emailPayload)
-          });
-          const result = await response.json();
-          if (!response.ok || result.success === false) throw new Error('Email delivery failed');
+          await window.sendLeoniRequest(emailPayload);
 
           quoteSubmitted = true;
           window.clearTimeout(autoOpenTimer);
           try { localStorage.setItem(submittedStorageKey, 'true'); } catch (err) {}
 
-          submitStatus.textContent = 'Thank you. Your request has been emailed to LEONI; please send the prepared WhatsApp message to complete your enquiry.';
+          submitStatus.textContent = 'Thank you. Your request was received. You can also send the prepared WhatsApp message to our team.'
           submitStatus.className = 'mobile-quote-status is-visible is-success';
           if (whatsappWindow) whatsappWindow.location.href = whatsappUrl;
           else window.location.href = whatsappUrl;
@@ -919,7 +911,7 @@
       if (targetFloor === currentFloor && !isMoving) return;
 
       loadFloorImages(targetFloor);
-      if (!window.gsap) {
+      if (!window.gsap || matchMedia('(prefers-reduced-motion: reduce)').matches) {
         currentFloor = targetFloor;
         updatePanelState(currentFloor);
         showCurrentFloor();
@@ -964,22 +956,23 @@
                { y: isGoingUp ? -100 : window.innerHeight + 100 },
                { y: isGoingUp ? window.innerHeight + 100 : -100, duration: 0.34, repeat: 1, stagger: 0.12, ease: "none" }
             );
-            // Vibrate the entire viewport (doors + content) for elevator feel
-            gsap.to("body", { y: isGoingUp ? -2 : 2, repeat: 9, yoyo: true, duration: 0.09, ease: "sine.inOut" });
+            // Keep the navigation stationary during the ride.
         })
 
         // Ride Time
         .to({}, { duration: 0.9 })
 
-        // 4. Stop — settle vibration, switch content
-        .to("body", { y: 0, duration: 0.3, ease: "power2.out" })
-        .to("#shaft-lights", { opacity: 0, duration: 0.3 }, "<")
+        // 4. Arrive, then reveal the selected floor behind the doors.
+        .to("#shaft-lights", { opacity: 0, duration: 0.24 })
         .call(() => {
             muzakAudio.pause(); muzakAudio.currentTime = 0;
             swooshAudio.pause(); swooshAudio.currentTime = 0;
             playDing();
 
             showCurrentFloor();
+            const content = document.querySelector('#f' + currentFloor + ' .section-container');
+            if (content) gsap.fromTo(content, { scale: 1.035, opacity: 0.8 },
+              { scale: 1, opacity: 1, duration: 1.05, delay: 0.65, ease: 'power2.out', clearProps: 'scale,opacity' });
         })
 
         // 5. Hide UI & Open Doors
